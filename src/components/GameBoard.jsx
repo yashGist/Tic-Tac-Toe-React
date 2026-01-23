@@ -1,18 +1,32 @@
+import { useState } from "react";
 const initialGameBoard = [
   [null, null, null],
   [null, null, null],
   [null, null, null],
 ];
+export default function GameBoard({ onSelectSquare, activePlayerSymbol }) {
+  const [gameBoard, SetGameBoard] = useState(initialGameBoard);
 
-export default function GameBoard() {
+  function handleSelectSquare(rowIndex, colIndex) {
+    SetGameBoard((prevGameBoard) => {
+      const updateGameBoard = [
+        ...prevGameBoard.map((innerArray) => [...innerArray]),
+      ];
+      updateGameBoard[rowIndex][colIndex] = activePlayerSymbol;
+      return updateGameBoard;
+    });
+    onSelectSquare();
+  }
   return (
     <ol id="game-board">
-      {initialGameBoard.map((row, rowIndex) => (
+      {gameBoard.map((row, rowIndex) => (
         <li key={rowIndex}>
-          <ol className="board-row">
-            {row.map((col, colIndex) => (
+          <ol>
+            {row.map((playerSymbol, colIndex) => (
               <li key={colIndex}>
-                <button></button>
+                <button onClick={() => handleSelectSquare(rowIndex, colIndex)}>
+                  {playerSymbol}
+                </button>
               </li>
             ))}
           </ol>
